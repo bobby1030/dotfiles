@@ -8,8 +8,13 @@ autoload -Uz bashcompinit && bashcompinit
 source ~/.zsh_plugins/slurm.plugin.zsh
 
 # Load TMUX automatically
-if [ -x "$(command -v tmux)" ] && [ -z "${TMUX}" ] && [ -z "${VSCODE_TERMINAL}" ]; then
-    tmux attach || tmux >/dev/null 2>&1
+# Load tmux automatically
+if command -v tmux >/dev/null 2>&1 \
+    && [ -z "${TMUX:-}" ] \
+    && [ -z "${VSCODE_TERMINAL:-}" ] \
+    && [ "${TERM_PROGRAM:-}" != "vscode" ] \
+    && [ -t 0 ] && [ -t 1 ]; then
+    tmux new-session -A -s main
 fi
 
 # Editor configs
